@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ساخت طلسم</title>
+<meta name="theme-color" content="#1c1b19">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ساخت طلسم">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--text:#1f1e1d;--muted:#6b6a65;--line:#e3e1d8;--gold:#b8860b;--gold-bg:#fbf3dc;--red:#d8201b;--ind:#2f33b5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--card:#262522;--text:#f1efe8;--muted:#a3a198;--line:#3b3a36;--gold:#e6b84a;--gold-bg:#3a3118;--red:#ff6a63;--ind:#8f93ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Vazirmatn','Noto Naskh Arabic',Tahoma,sans-serif;line-height:1.7}
+.w{max-width:600px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:22px;font-weight:600;margin:0 0 12px}
+select,textarea,input{width:100%;font:inherit;font-size:17px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)}
+textarea{min-height:80px;font-size:20px;margin-top:10px;resize:vertical}
+select:focus,textarea:focus,input:focus{outline:2px solid var(--gold)}
+.d{font-size:13.5px;color:var(--muted);margin:8px 2px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+.lab{font-size:13px;color:var(--muted);margin-bottom:6px}
+.st{font-size:14px;margin:2px 0;direction:rtl;word-break:break-word}
+.fr{border:3px double var(--gold);border-radius:14px;padding:10px;background:var(--gold-bg)}
+.ph{text-align:center;color:var(--gold);font-size:17px;font-weight:600;word-spacing:6px;white-space:pre-wrap;margin:4px 0}
+.gs{display:flex;flex-wrap:wrap;direction:rtl;justify-content:flex-start;padding:6px 0}
+.g{display:inline-flex;direction:ltr;margin:3px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.c{display:flex;flex-direction:column;align-items:center;padding:1px 5px;min-width:20px;font-size:17px}
+.c b{color:var(--ind);font-weight:600;font-size:16px}.c i{color:var(--red);font-style:normal;font-weight:600;font-size:19px}
+.big{font-size:24px;text-align:center;font-weight:600;color:var(--gold);white-space:pre-wrap;word-spacing:8px;padding:6px 0}
+.sq{border-collapse:collapse;margin:6px auto;direction:ltr}.sq td{border:2px solid var(--gold);width:44px;height:44px;text-align:center;font-size:22px;color:var(--red);font-weight:600}
+.row{display:flex;gap:8px;margin-top:10px}
+button{font:inherit;font-size:15px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.err{color:var(--red);font-size:15px}
+.k{display:none;margin-top:10px}
+.tb{width:100%;border-collapse:collapse;font-size:13.5px;direction:rtl}.tb th,.tb td{border:1px solid var(--line);padding:3px 5px;text-align:center}.tb th{background:var(--gold-bg);font-weight:600}.tb tr.s td{background:var(--gold-bg);font-weight:600}.sc{overflow-x:auto}
+.ti{font-size:16px;font-weight:600;margin:0 0 6px}.ti2{font-size:15px;color:var(--muted);margin:0 0 8px;word-break:break-word}
+.row button{flex:1}
+@media print{:root{--bg:#fff;--card:#fff;--text:#000;--muted:#444;--line:#999;--gold:#8a6508;--gold-bg:#fff7dc;--red:#c00;--ind:#22a}.noprint{display:none!important}body{background:#fff}.card{break-inside:avoid}.sc{overflow:visible}}
+.lk{flex:1;text-align:center;text-decoration:none;font-size:15px;padding:9px 12px;border-radius:10px;border:1px solid var(--gold);background:var(--gold-bg);color:var(--gold);font-weight:600}.pv{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="noprint"><h1>ساخت طلسم</h1>
+<select id="m"></select>
+<div class="d" id="desc"></div>
+<textarea id="in" placeholder="جمله یا عدد را بنویسید، مثلا شافی مرض الحلق" autocomplete="off"></textarea>
+<div class="k" id="kw"><div class="lab" id="kl"></div><input id="k" type="number" min="1" step="1"></div>
+<div class="row"><button id="go" style="flex:1;background:var(--gold-bg);border-color:var(--gold);color:var(--gold);font-weight:600">بساز</button><button id="clr">پاک کردن</button></div>
+</div>
+<div id="res"></div>
+</div>
+<script>
+var ABT="ابتثجحخدذرزسشصضطظعغفقكلمنهوي",ABJ="ابجدهوزحطيكلمنسعفصقرشتثخذضظغ",DOT="احدرسصطعكلمهوبجخذزضظغفنتقيثش";
+var VALS=[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,200,300,400,500,600,700,800,900,1000];
+var SPV=[111,3,53,35,6,13,18,9,10,11,101,71,90,106,120,130,81,95,181,201,360,401,501,601,731,805,901,1060];
+var SPC=[3,2,3,3,2,3,3,2,2,2,3,3,3,3,3,3,2,3,3,2,3,2,2,2,3,3,2,3];
+var BAS=[19,611,1036,278,705,465,137,606,535,575,630,1091,333,760,520,192,651,590,56,511,1087,329,756,516,188,647,586,111];
+var NAMES=["ألف","با","جيم","دال","ها","واو","زاي","حا","طا","يا","كاف","لام","ميم","نون","سين","عين","فا","صاد","قاف","را","شين","تا","ثا","خا","ذال","ضاد","ظا","غين"];
+var BASN=["واحد","اثنين","ثلاثه","أربعه","خمسه","ستة","سبعه","ثمانيه","تسعه","عشره","عشرين","ثلاثين","أربعين","خمسين","ستين","سبعين","ثمانين","تسعين","مايه","مايتين","ثلاثمايه","أربعمايه","خمسمايه","ستمايه","سبعمايه","ثمانمايه","تسعمايه","ألف"];
+var NORM={"أ":"ا","إ":"ا","آ":"ا","ٱ":"ا","ی":"ي","ى":"ي","ئ":"ي","ک":"ك","ؤ":"و","ة":"ه","ۀ":"ه","ە":"ه","پ":"ب","چ":"ج","ژ":"ز","گ":"ك"};
+var WAFQ=[["ب","ط","د"],["ز","ه","ج"],["و","ا","ح"]];
+function disp(c){return c==="ي"?"ی":c==="ك"?"ک":c}
+function ix(c){return ABJ.indexOf(c)}
+function kv(c){return VALS[ix(c)]}
+function sg(c){return ix(c)%9+1}
+function gold(c){return ABJ[ABT.indexOf(c)]}
+function B(x){return BigInt(x)}
+function T(n){return n*(n+1n)/2n}
+function jafr(n){return Number((n-1n)%9n)+1}
+function parse(t){
+t=t.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776});
+if(/^\s*\d+\s*$/.test(t))return{num:B(t.trim()),W:[],L:[]};
+var W=[];t.split(/\s+/).forEach(function(w){var a=[];for(var i=0;i<w.length;i++){var c=NORM[w[i]]||w[i];if(ix(c)>=0)a.push(c)}if(a.length)W.push(a)});
+return{num:null,W:W,L:[].concat.apply([],W)};
+}
+function ex(w){return w.map(function(c){return disp(c)+"("+kv(c)+")"}).join(" + ")}
+function sumk(a){return a.reduce(function(s,c){return s+B(kv(c))},0n)}
+function cat(a,rev){var b=rev?a.slice().reverse():a;return b.map(function(c){return kv(c)}).join("")}
+function cells(s){
+var o=[],i=0;
+while(i<s.length){var d=s[i];if(d==="0"){o.push({t:"0",b:"٠"});i++;continue}
+var z=0;while(s[i+1+z]==="0")z++;
+var m=Math.min(z,d==="1"?3:2);
+o.push({t:d+"0".repeat(m),b:ABJ[VALS.indexOf(Number(d)*Math.pow(10,m))]});i+=1+m}
+return o}
+function numG(x){return cells(x.toString())}
+function sp(){return{gap:1}}
+function perWord(W,f){var g=[];W.forEach(function(w,i){if(i)g.push(sp());f(w).forEach(function(x){g.push(x)})});return g}
+function ph(W){return W.map(function(w){return w.map(gold).join(" ")}).join("   ")}
+var M=[
+{n:1,t:"السر الذهبی",d:"هر حرف را ابتث بگیرید و حرف هم‌جایگاهش را از ابجد بنویسید (حروف جدا، از راست به چپ).",L:1,w:"از راست به چپ نوشته می‌شود. برای شفا: بنویسید و بشویید و بنوشانید، یا با زعفران بنویسید.",r:function(p){return{big:p.W.map(function(w){return w.map(gold).join(" ")}).join("   "),st:["هر حرف به حرف هم‌جایگاه در ابجد تبدیل شد."]}}},
+{n:2,t:"سر الکتابه",d:"عدد جمل صغیر (۱ تا ۹) هر حرف را بنویسید و حرف خودش را زیرش.",L:1,w:"اعداد از راست به چپ و حرف هر عدد زیر آن.",r:function(p){return{g:perWord(p.W,function(w){return w.map(function(c){return[{t:String(sg(c)),b:c}]})}),st:["جمل صغیر: عدد هر حرف به ۱ تا ۹ تحویل می‌شود (مثلا ي=۱، ك=۲، ق=۱)."]}}},
+{n:3,t:"جمع بین هر دو",d:"سر الکتابه و السر الذهبی با هم: عدد صغیر هر حرف و زیر آن حرف تبدیل‌شده.",L:1,w:"از راست به چپ؛ اول سطر عدد، بعد حروف زیر آن.",r:function(p){return{g:perWord(p.W,function(w){return w.map(function(c){return[{t:String(sg(c)),b:gold(c)}]})}),st:["بالا عدد صغیر حرف اصلی، پایین حرف تبدیل‌شده با سر الذهبی."]}}},
+{n:4,t:"طریقه‌ی تکعیب",d:"جمل کبیر هر کلمه را در خودش ضرب کنید.",wrap:1,w:"عدد از چپ به راست، حروف زیر هر عدد؛ عبارت دورتادور (ابتثی).",r:function(p){var st=[],n=[];(p.num!==null?[[null]]:p.W).forEach(function(w,i){var v=p.num!==null?p.num:sumk(w);n.push(v*v);st.push((p.num!==null?"":w.map(disp).join("")+": "+ex(w)+" = ")+v+" ← "+v+"×"+v+" = "+v*v)});return{g:n.map(numG),st:st}}},
+{n:5,t:"قوت کعب",d:"مجموع اعداد ۱ تا کعب (مربع) هر کلمه: n×(n+1)÷2.",wrap:1,w:"مثل روش چهارم.",r:function(p){var st=[],n=[];(p.num!==null?[[null]]:p.W).forEach(function(w){var v=p.num!==null?p.num:sumk(w),q=v*v,t=T(q);n.push(t);st.push((p.num!==null?"":w.map(disp).join("")+": "+ex(w)+" = ")+v+" ← مربع: "+v+"×"+v+" = "+q+" ← قوت: "+q+"×"+(q+1n)+"÷2 = "+t)});return{g:n.map(numG),st:st}}},
+{n:6,t:"تکعیب بر حقیقت",d:"عدد هر کلمه از کنار هم نوشتن مقدار حروف (از آخر به اول) ساخته می‌شود و در خودش ضرب می‌شود.",L:1,wrap:1,w:"عدد از چپ به راست، حروف زیر هر عدد.",r:function(p){var st=[],n=[];p.W.forEach(function(w){var s=B(cat(w,1));n.push(s*s);st.push(w.map(disp).join("")+": از آخر به اول: "+w.slice().reverse().map(function(c){return kv(c)}).join(" | ")+" ← "+s+" ← "+s+"×"+s+" = "+s*s)});return{g:n.map(numG),st:st}}},
+{n:7,t:"تکعیب کلی بر حقیقت",d:"کل عبارت یک عدد می‌شود (حروف از آخر به اول) و در خودش ضرب می‌شود.",L:1,wrap:1,w:"عدد از چپ به راست، حرف هر عدد زیر آن.",r:function(p){var s=B(cat(p.L,1));return{g:[numG(s*s)],st:["حروف از آخر به اول: "+p.L.slice().reverse().map(function(c){return disp(c)+"("+kv(c)+")"}).join(" "),"عدد عبارت: "+s,"مربع آن: "+s+"×"+s+" = "+s*s]}}},
+{n:8,t:"تکعیب کلی عکسی",d:"عدد عبارت را در عدد عبارت معکوس ضرب کنید.",L:1,wrap:1,w:"عدد از چپ به راست و حرفی برعکس؛ عبارت دورتادور.",r:function(p){var a=B(cat(p.L,1)),b=B(cat(p.L,0));return{g:[numG(a*b)],st:["عدد از آخر به اول: "+a,"عدد از اول به آخر: "+b,"حاصل ضرب: "+a+"×"+b+" = "+a*b]}}},
+{n:9,t:"تکعیب حرفی",d:"با مرکب حرفی (شین الف فا یا ...): قوت تعداد حروف × قوت مجموع جمل.",L:1,wrap:1,w:"عدد از چپ به راست، حروف زیرش برعکس.",r:function(p){var S=0n,C=0n;p.L.forEach(function(c){S+=B(SPV[ix(c)]);C+=B(SPC[ix(c)])});var r=T(C)*T(S);return{g:[numG(r)],st:["تعداد حروف مرکب: "+C+" ← قوت: "+T(C),"مجموع جمل مرکب: "+S+" ← قوت: "+T(S),"حاصل ضرب: "+r]}}},
+{n:10,t:"تکعیب بسط عددی",d:"بسط عددی هر حرف (جمل نام عدد آن: الف=واحد=۱۹...) را در هم ضرب کنید.",L:1,wrap:1,w:"عدد از چپ و حرف‌ها برعکس.",r:function(p){var r=1n,s=[];p.L.forEach(function(c){var v=B(BAS[ix(c)]);r*=v;s.push(disp(c)+"="+v)});return{g:[numG(r)],st:[s.join("  "),"حاصل ضرب: "+r]}}},
+{n:11,t:"تکعیب بسط در خودش",d:"مجموع جمل کبیر عبارت را در جمل هر حرف ضرب کنید و کنار هم بنویسید.",L:1,wrap:1,w:"عددی و حرفی از راست به چپ؛ عبارت دورتادور.",r:function(p){var N=sumk(p.L),s=[],j="";p.L.forEach(function(c){var v=N*B(kv(c));s.push(disp(c)+": "+N+"×"+kv(c)+" = "+v);j+=v});return{g:[cells(j)],st:["مجموع جمل: "+N].concat(s)}}},
+{n:12,t:"تکعیب حرفی در اصل",d:"مجموع مرکب حرفی × ۹، حروف حاصل و وفق مثلث ۳×۳.",L:1,wrap:1,w:"از راست به چپ؛ عدد در آخر.",r:function(p){var S=0n;p.L.forEach(function(c){S+=B(SPV[ix(c)])});var r=S*9n;return{g:[numG(r)],sq:1,st:["مجموع مرکب حرفی: "+S,S+"×9 = "+r]}}},
+{n:13,t:"تکعیب بسوط سه‌گانه",d:"برای هر حرف: جمل کبیر + مرکب حرفی + بسط عددی.",L:1,wrap:1,w:"از راست به چپ و حرف زیر هر عدد.",r:function(p){var st=[],g=perWord(p.W,function(w){return w.map(function(c){var i=ix(c),v=VALS[i]+SPV[i]+BAS[i];st.push(disp(c)+": "+VALS[i]+"+"+SPV[i]+"+"+BAS[i]+" = "+v);return[{t:String(v),b:c}]})});return{g:g,st:st}}},
+{n:14,t:"تکعیب تمرکز",d:"N×N×(۲N−۱) که N جمل کبیر است.",wrap:1,w:"عدد از چپ به راست، حروف زیرش برعکس.",r:function(p){var N=p.num!==null?p.num:sumk(p.L),r=N*N*(2n*N-1n);return{g:[numG(r)],st:["N = "+N,N+"×"+N+"×(2×"+N+"−1) = "+r]}}},
+{n:15,t:"وفقیه",d:"سه عدد: مغالق (N²)، ضلع و مساحت.",wrap:1,w:"از چپ به راست؛ مغالق اول، بعد ضلع، بعد مساحت.",r:function(p){var N=p.num!==null?p.num:sumk(p.L),a=N*N,s=T(a),z=s/N;return{g:[numG(a),numG(z),numG(s)],st:["N = "+N,"مغالق = "+a,"مساحت = "+a+"×"+(a+1n)+"÷2 = "+s,"ضلع = "+s+"÷"+N+" = "+z]}}},
+{n:16,t:"تکعیب مشدود",d:"هر حرف حروف پیش از خودش را «می‌کشد»: مجموع تجمعی، سپس همه را ضرب کنید.",L:1,wrap:1,w:"عدد از چپ به راست و حرف‌ها از راست به چپ.",r:function(p){var s=0n,r=1n,a=[];p.L.forEach(function(c){s+=B(kv(c));a.push(s);r*=s});return{g:[numG(r)],st:["مقدارهای تجمعی: "+a.join(" × "),"حاصل: "+r]}}},
+{n:17,t:"تکعیب خیر و شر",d:"N×N×N×(N÷۲ رو به بالا).",wrap:1,w:"از چپ به راست، حروف برعکس؛ عبارت دورتادور.",r:function(p){var N=p.num!==null?p.num:sumk(p.L),h=(N+1n)/2n,r=N*N*N*h;return{g:[numG(r)],st:["N = "+N,"N÷۲ (رو به بالا) = "+h,"حاصل: "+r]}}},
+{n:18,t:"طلسم مثلثه",d:"هر حرف یک عدد: (جمل کبیر + مراتب + صغیر کنار هم) ÷ ۳.",L:1,w:"از راست به چپ؛ دورش چیزی نمی‌نویسند. حرف زیر عدد اختیاری است.",r:function(p){var st=[],g=perWord(p.W,function(w){return w.map(function(c){var s=kv(c)+""+(ix(c)+1)+sg(c),v=B(s)/3n;st.push(disp(c)+": "+kv(c)+" "+(ix(c)+1)+" "+sg(c)+" ← "+s+"÷3 = "+v);return[{t:v.toString(),b:c}]})});return{g:g,st:st}}},
+{n:19,t:"نسبت و مناسبت",d:"قانون فتح قفل: (N − جفر) ÷ ۹ و مربع آن؛ تکرار فرد.",wrap:1,K:[3,"تعداد تکرار (فرد: ۳، ۵، ۷)"],w:"اعداد از چپ به راست و حرف هر عدد زیرش؛ اولی سمت راست.",r:function(p,k){if(k%2===0)k++;var x=p.num!==null?p.num:sumk(p.L),g=[],st=[];for(var i=1;i<=k;i++){var j=B(jafr(x)),y=(x-j)/9n,z=y*y;st.push(i+") "+x+" جفر="+j+" ← ("+x+"−"+j+")÷9 = "+y+" ← "+y+"² = "+z);g.push(numG(z));x=z}return{g:g,st:st}}},
+{n:20,t:"نشأه و تکوین",d:"N را بر مجموع مراتب حروف تقسیم کنید و قانون نشأه را چند بار تکرار کنید.",L:1,wrap:1,K:[4,"تعداد تکرار (زوج: ۲، ۴، ۶)"],w:"از چپ به راست و حروف زیرش؛ اولی سمت راست.",r:function(p,k){if(k%2===1)k++;var N=sumk(p.L),Mr=0n;p.L.forEach(function(c){Mr+=B(ix(c)+1)});var q=N/Mr,rm=N-q*Mr,x=Mr,g=[],st=["N = "+N+"، مجموع مراتب = "+Mr,N+" = "+rm+" + "+q+"×"+Mr];for(var i=1;i<=k;i++){var y=rm+q*x;st.push(i+") "+y+" = "+rm+" + "+q+"×"+x);g.push(numG(y));x=y}return{g:g,st:st}}},
+{n:21,t:"طلسم تنقیط",d:"جدول نقطه (بی‌نقطه، یک نقطه، دو و سه نقطه) در برابر ابجد.",L:1,w:"از راست به چپ نوشته می‌شود.",r:function(p){return{big:p.W.map(function(w){return w.map(function(c){return ABJ[DOT.indexOf(c)]}).join(" ")}).join("   "),st:["هر حرف در جدول نقطه پیدا و حرف هم‌جایگاه ابجد نوشته شد."]}}}
+];
+var COLS=[["g"],["s"],["s","g"],["k"],["k"],["k"],["k"],["k"],["nm","spc","sp"],["bn","b"],["k"],["nm","sp"],["k","nm","sp","bn","b","sum"],["k"],["k"],["k","cum"],["k"],["k","m","s"],["k"],["k","m"],["dt","d"]];
+var CD={k:["جمل کبیر",kv,1],s:["صغیر",sg,1],m:["مراتب",function(c){return ix(c)+1},1],nm:["نام حرف",function(c){return NAMES[ix(c)]},0],spc:["تعداد حروف نام",function(c){return SPC[ix(c)]},1],sp:["جمل نام",function(c){return SPV[ix(c)]},1],bn:["نام عدد",function(c){return BASN[ix(c)]},0],b:["بسط عددی",function(c){return BAS[ix(c)]},1],sum:["مجموع سه جدول",function(c){var i=ix(c);return VALS[i]+SPV[i]+BAS[i]},1],g:["سر الذهبی",function(c){return disp(gold(c))},0],d:["حرف ابجد",function(c){return disp(ABJ[DOT.indexOf(c)])},0],dt:["نوع نقطه",function(c){var i=DOT.indexOf(c);return i<13?"بی‌نقطه":i<23?"یک نقطه":i<26?"دو نقطه":"سه نقطه"},0],cum:["جمع تجمعی",null,0]};
+function tableData(W,cols){
+var head=["حرف"].concat(cols.map(function(c){return CD[c][0]})),rows=[],tot=cols.map(function(){return 0}),cum=0,any=cols.some(function(c){return CD[c][2]});
+W.forEach(function(w){
+var ws=cols.map(function(){return 0});
+w.forEach(function(l){
+var cells=[disp(l)];
+cols.forEach(function(c,j){var d=CD[c],v;if(c==="cum"){cum+=kv(l);v=cum}else v=d[1](l);if(d[2]){ws[j]+=v;tot[j]+=v}cells.push(String(v))});
+rows.push({c:cells})});
+if(W.length>1&&any)rows.push({s:1,c:["جمع "+w.map(disp).join("")].concat(cols.map(function(c,j){return CD[c][2]?String(ws[j]):""}))});
+});
+if(any)rows.push({s:1,c:["جمع کل"].concat(cols.map(function(c,j){return CD[c][2]?String(tot[j]):""}))});
+return{head:head,rows:rows};
+}
+function run(mi,text,k){
+var m=M[mi],p=parse(text);
+if(p.num===null&&!p.L.length)return{err:"حرفی برای تبدیل پیدا نشد."};
+if(p.num!==null&&(m.L||mi===19))return{err:"این روش به حروف نیاز دارد؛ جمله بنویسید."};
+var r=m.r(p,k);r.m=m;r.ph=m.wrap&&p.num===null?ph(p.W):"";
+r.tbl=p.num===null?tableData(p.W,COLS[mi]):null;
+r.inp=p.num===null?p.W.map(function(w){return w.map(disp).join("")}).join(" "):String(p.num);
+r.st.unshift(p.num===null?"عبارت: "+r.inp+" ("+p.L.length+" حرف)":"عدد ورودی: "+p.num);
+return r;
+}
+function plain(r){
+var o=[];
+if(r.big)o.push(r.big);
+if(r.g){var cur=[];r.g.forEach(function(g){if(g.gap){o.push(cur.join(" "));cur=[];return}cur.push(g.map?g.map(function(c){return c.t}).join(""):"")});o.push(cur.join(" "))}
+return o.filter(Boolean).join("\n")+(r.ph?"\n"+r.ph:"");
+}
+/*UI*/
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+var sel=document.getElementById("m"),LAST=null;
+M.forEach(function(m,i){var o=el("option","",(i+1)+". "+m.t);o.value=i;sel.appendChild(o)});
+function onSel(){var m=M[sel.value];document.getElementById("desc").textContent=m.d;var kw=document.getElementById("kw");if(m.K){kw.style.display="block";document.getElementById("kl").textContent=m.K[1];document.getElementById("k").value=m.K[0]}else kw.style.display="none";document.getElementById("res").textContent="";LAST=null}
+sel.addEventListener("change",onSel);onSel();
+function card(title){var c=el("div","card");if(title)c.appendChild(el("div","lab",title));return c}
+function draw(r){
+var box=document.getElementById("res");box.textContent="";LAST=null;
+if(r.err){box.appendChild(el("div","card err",r.err));return}
+LAST=r;
+var ex=el("div","");ex.id="exp";
+var h=card();h.appendChild(el("div","ti","روش "+(r.m.n)+": "+r.m.t));h.appendChild(el("div","ti2",r.inp));ex.appendChild(h);
+var c=card("طلسم");
+var f=el("div","fr");
+if(r.ph)f.appendChild(el("div","ph",r.ph));
+if(r.big)f.appendChild(el("div","big",r.big));
+if(r.sq){var t=el("table","sq");WAFQ.forEach(function(row){var tr=el("tr");row.forEach(function(l){tr.appendChild(el("td","",disp(l)))});t.appendChild(tr)});f.appendChild(t)}
+if(r.g){var gs=el("div","gs");r.g.forEach(function(g){if(g.gap){var s=el("div");s.style.width="18px";gs.appendChild(s);return}var gg=el("div","g");g.forEach(function(x){var cc=el("div","c");cc.appendChild(el("b","",x.t));cc.appendChild(el("i","",disp(x.b)));gg.appendChild(cc)});gs.appendChild(gg)});f.appendChild(gs)}
+if(r.ph)f.appendChild(el("div","ph",r.ph));
+c.appendChild(f);c.appendChild(el("div","d",r.m.w));ex.appendChild(c);
+if(r.tbl){var tc=card("جدول مقدار حروف و جمع‌ها"),sc=el("div","sc"),tb=el("table","tb"),hr=el("tr");
+r.tbl.head.forEach(function(x){hr.appendChild(el("th","",x))});tb.appendChild(hr);
+r.tbl.rows.forEach(function(row){var tr=el("tr",row.s?"s":"");row.c.forEach(function(x){tr.appendChild(el("td","",x))});tb.appendChild(tr)});
+sc.appendChild(tb);tc.appendChild(sc);ex.appendChild(tc)}
+var s=card("مراحل محاسبه");r.st.forEach(function(x){s.appendChild(el("div","st",x))});ex.appendChild(s);
+box.appendChild(ex);
+var rw=el("div","row noprint"),b1=el("button","","کپی"),b2=el("button","","ساخت عکس و PDF"),host=el("div","noprint");
+b1.addEventListener("click",function(){try{navigator.clipboard.writeText(plain(r)).then(function(){b1.textContent="کپی شد";setTimeout(function(){b1.textContent="کپی"},1200)})}catch(e){}});
+b2.addEventListener("click",function(){makeOut(b2,host)});
+rw.appendChild(b1);rw.appendChild(b2);box.appendChild(rw);box.appendChild(host);
+}
+var FONT='Vazirmatn,"Noto Naskh Arabic",Tahoma,"Segoe UI",sans-serif',CW=760;
+function paint(c,r,dry){
+var PAD=20,IW=CW-2*PAD,y=PAD,GOLD="#8a6508",INK="#1f1e1d",MUT="#6b6a65",BL="#2f33b5",RD="#d8201b";
+c.direction="rtl";
+function F(sz,wt){c.font=(wt||"400")+" "+sz+"px "+FONT}
+function tw(s){return c.measureText(s).width}
+function wrap(s,mw){var L=[],cur="";s.split(" ").forEach(function(w){if(!w)return;var t=cur?cur+" "+w:w;if(tw(t)<=mw){cur=t;return}if(cur)L.push(cur);cur=w;while(tw(cur)>mw&&cur.length>1){var i=cur.length;while(i>1&&tw(cur.slice(0,i))>mw)i--;L.push(cur.slice(0,i));cur=cur.slice(i)}});if(cur)L.push(cur);return L}
+function txt(s,x,yy,col,al){if(dry)return;c.fillStyle=col;c.textAlign=al;c.textBaseline="middle";c.fillText(s,x,yy)}
+function lines(s,sz,wt,col,al,x0,mw,lh){F(sz,wt);wrap(s,mw).forEach(function(l){txt(l,al==="center"?x0+mw/2:al==="right"?x0+mw:x0,y+lh/2,col,al);y+=lh})}
+function box(x,yy,w,h,fill,stroke,lw,rad){if(dry)return;c.beginPath();if(rad&&c.roundRect)c.roundRect(x,yy,w,h,rad);else c.rect(x,yy,w,h);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||1;c.stroke()}}
+function sq(s){return s.replace(/ {2,}/g," – ")}
+lines("روش "+r.m.n+": "+r.m.t,22,"600",INK,"right",PAD,IW,34);
+lines(r.inp,16,"400",MUT,"right",PAD,IW,26);y+=10;
+lines("طلسم",13,"400",MUT,"right",PAD,IW,22);
+var X0=PAD+14,W0=IW-28;
+function inner(){
+if(r.ph)lines(sq(r.ph),18,"600",GOLD,"center",X0,W0,30);
+if(r.big)lines(sq(r.big),26,"600",GOLD,"center",X0,W0,42);
+if(r.sq){var cw=48,sx=PAD+IW/2-cw*1.5;for(var i=0;i<3;i++){for(var j=0;j<3;j++){box(sx+j*cw,y,cw,cw,null,GOLD,2);F(24,"600");txt(disp(WAFQ[i][j]),sx+j*cw+cw/2,y+cw/2,RD,"center")}y+=cw}y+=8}
+if(r.g){var xr=X0+W0,rh=58,started=false;
+r.g.forEach(function(g){
+if(g.gap){xr-=18;return}
+var ws=g.map(function(x){F(16,"600");var a=tw(x.t);F(20,"600");var b=tw(disp(x.b));return Math.max(a,b,14)+12}),gw=ws.reduce(function(s,v){return s+v},0)+6;
+if(started&&xr-gw<X0){y+=rh;xr=X0+W0}
+if(!started){started=true}
+var gx=xr-gw+3;box(gx,y,gw-6,rh-6,"#fff","#bdbab0",1,8);
+var cx=gx;g.forEach(function(x,i){F(16,"600");txt(x.t,cx+ws[i]/2,y+14,BL,"center");F(20,"600");txt(disp(x.b),cx+ws[i]/2,y+38,RD,"center");cx+=ws[i]});
+xr-=gw});
+if(started)y+=rh+4}
+if(r.ph)lines(sq(r.ph),18,"600",GOLD,"center",X0,W0,30);
+}
+var y0=y,sv=dry;dry=true;y+=12;inner();var fh=y-y0+12;dry=sv;y=y0;
+box(PAD,y,IW,fh,"#fbf3dc",GOLD,3,14);y+=12;inner();y=y0+fh+6;
+lines(r.m.w,13,"400",MUT,"right",PAD,IW,22);y+=8;
+if(r.tbl){
+lines("جدول مقدار حروف و جمع‌ها",13,"400",MUT,"right",PAD,IW,22);
+var nc=r.tbl.head.length,w0=nc>5?64:80,cw2=(IW-w0)/(nc-1),rh2=28,fs=nc>6?12:14;
+r.tbl.rows.concat([null]).slice(-0);
+var all=[{h:1,c:r.tbl.head}].concat(r.tbl.rows);
+all.forEach(function(row){
+box(PAD,y,IW,rh2,row.h||row.s?"#fbf3dc":null,null);
+row.c.forEach(function(t,j){var w=j?cw2:w0,x=j?PAD+IW-w0-j*cw2:PAD+IW-w0;box(x,y,w,rh2,null,"#999",1);F(fs,row.h||row.s?"600":"400");txt(t,x+w/2,y+rh2/2,INK,"center")});
+y+=rh2});
+y+=10}
+lines("مراحل محاسبه",13,"400",MUT,"right",PAD,IW,22);
+r.st.forEach(function(s){lines(s,14,"400",INK,"right",PAD,IW,24);y+=2});
+return y+PAD;
+}
+function makePdf(pg){
+var parts=[],off=0,xs=[];
+function add(x){parts.push(x);off+=x.length}
+add("%PDF-1.4\n");
+var n=pg.length,kids=[];for(var i=0;i<n;i++)kids.push((3+3*i)+" 0 R");
+xs[1]=off;add("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+xs[2]=off;add("2 0 obj\n<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>\nendobj\n");
+pg.forEach(function(p,i){var id=3+3*i,hp=(595*p.h/p.w).toFixed(2);
+xs[id]=off;add(id+" 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 "+(id+2)+" 0 R >> >> /Contents "+(id+1)+" 0 R >>\nendobj\n");
+var cs="q 595 0 0 "+hp+" 0 "+(842-hp).toFixed(2)+" cm /Im0 Do Q";
+xs[id+1]=off;add((id+1)+" 0 obj\n<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream\nendobj\n");
+xs[id+2]=off;add((id+2)+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+p.w+" /Height "+p.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+p.d.length+" >>\nstream\n");add(p.d);add("\nendstream\nendobj\n")});
+var total=3+3*n,xo=off,x="xref\n0 "+total+"\n0000000000 65535 f \n";
+for(var j=1;j<total;j++)x+=("0000000000"+xs[j]).slice(-10)+" 00000 n \n";
+add(x+"trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xo+"\n%%EOF");
+return new Blob(parts,{type:"application/pdf"});
+}
+function b64u8(u){var b=atob(u.split(",")[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function buildFiles(r){
+var cv=document.createElement("canvas"),c=cv.getContext("2d");
+var H=paint(c,r,true),s=Math.min(2,14000/H);
+cv.width=Math.round(CW*s);cv.height=Math.round(H*s);
+c=cv.getContext("2d");c.scale(s,s);c.fillStyle="#fff";c.fillRect(0,0,CW,H);
+paint(c,r,false);
+return new Promise(function(res){cv.toBlob(function(png){
+var pw=cv.width,ph=Math.round(pw*842/595),pg=[];
+for(var o=0;o<cv.height;o+=ph){var hh=Math.min(ph,cv.height-o),k=document.createElement("canvas");k.width=pw;k.height=hh;var kc=k.getContext("2d");kc.fillStyle="#fff";kc.fillRect(0,0,pw,hh);kc.drawImage(cv,0,o,pw,hh,0,0,pw,hh);pg.push({w:pw,h:hh,d:b64u8(k.toDataURL("image/jpeg",0.92))})}
+res({png:png,pdf:makePdf(pg)})},"image/png")});
+}
+
+function link(txt,url,name){var a=el("a","lk",txt);a.href=url;a.download=name;return a}
+function makeOut(btn,host){
+if(!LAST)return;
+btn.textContent="در حال ساخت...";host.textContent="";
+buildFiles(LAST).then(function(f){
+var pu=URL.createObjectURL(f.png),du=URL.createObjectURL(f.pdf);
+var rw=el("div","row");rw.appendChild(link("دانلود عکس",pu,"talisman.png"));rw.appendChild(link("دانلود PDF",du,"talisman.pdf"));
+try{var file=new File([f.png],"talisman.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){var sb=el("button","","اشتراک‌گذاری");sb.addEventListener("click",function(){navigator.share({files:[file]}).catch(function(){})});rw.appendChild(sb)}}catch(e){}
+host.appendChild(rw);
+var im=el("img","pv");im.src=pu;host.appendChild(im);
+host.appendChild(el("div","d","اگر دانلود نشد، روی عکس انگشت را نگه دارید و ذخیره کنید. PDF را هم می‌توانید با دکمه‌ی «دانلود PDF» باز کنید."));
+btn.textContent="ساخت دوباره عکس و PDF";
+}).catch(function(){btn.textContent="ساخت عکس و PDF";host.appendChild(el("div","err","ساخت فایل نشد."))});
+}
+document.getElementById("go").addEventListener("click",function(){
+var t=document.getElementById("in").value,k=parseInt(document.getElementById("k").value,10)||3;
+draw(run(parseInt(sel.value,10),t,Math.min(Math.max(k,1),15)));
+});
+document.getElementById("clr").addEventListener("click",function(){document.getElementById("in").value="";document.getElementById("res").textContent="";LAST=null;document.getElementById("in").focus()});
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
